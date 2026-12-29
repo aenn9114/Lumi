@@ -1,33 +1,11 @@
 from __future__ import annotations
 
-import json
-import os
 import uuid
-from pathlib import Path
 from datetime import datetime
 
-import requests
 import streamlit as st
-from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(PROJECT_ROOT / ".env", override=False)
-
-API_URL = os.getenv(
-    "LUMI_BACKEND_URL",
-    "http://127.0.0.1:8000/api/chat",
-).strip()
-API_ACCESS_TOKEN = os.getenv("API_ACCESS_TOKEN", "").strip()
-# Keep the browser-side timeout longer than the backend's worst configured
-# queue + retry window. An explicit .env value still takes precedence.
-_BACKEND_AI_TIMEOUT = max(1.0, float(os.getenv("LUMI_AI_TIMEOUT", "90")))
-_BACKEND_MAX_ATTEMPTS = max(1, int(os.getenv("LUMI_AI_MAX_ATTEMPTS", "3")))
-_BACKEND_QUEUE_WAIT = max(1.0, float(os.getenv("LUMI_QUEUE_WAIT_TIMEOUT", "60")))
-_DEFAULT_FRONTEND_TIMEOUT = max(360.0, _BACKEND_AI_TIMEOUT * _BACKEND_MAX_ATTEMPTS + _BACKEND_QUEUE_WAIT + 30.0)
-API_TIMEOUT_SECONDS = float(
-    os.getenv("LUMI_FRONTEND_TIMEOUT", str(_DEFAULT_FRONTEND_TIMEOUT))
-)
-MAX_FRONTEND_HISTORY_MESSAGES = int(os.getenv("LUMI_MAX_HISTORY_MESSAGES", "20"))
+MAX_FRONTEND_HISTORY_MESSAGES = 20
 
 
 def initialize_session_state() -> None:
@@ -103,77 +81,33 @@ def clear_active_chat() -> None:
 
 
 def ask_lumi(prompt: str, on_token=None) -> None:
-    """Send a prompt and progressively deliver streamed tokens to the UI."""
+    """Call the multi-provider router directly; no FastAPI server required."""
+    from .direct_backend import chat as direct_chat
+
     prompt = prompt.strip()
     if not prompt:
         return
 
-    chat = st.session_state.lumi_chats[st.session_state.lumi_active_chat]
-    chat["messages"].append({"role": "user", "content": prompt})
-    if chat["title"] == "New conversation":
-        chat["title"] = prompt.replace("\n", " ")[:38] or "New conversation"
+    chat_state = st.session_state.lumi_chats[st.session_state.lumi_active_chat]
+    chat_state["messages"].append({"role": "user", "content": prompt})
+    if chat_state["title"] == "New conversation":
+        chat_state["title"] = prompt.replace("\n", " ")[:38] or "New conversation"
 
-    history = chat["messages"][:-1][-MAX_FRONTEND_HISTORY_MESSAGES:]
-    request_id = uuid.uuid4().hex
-    stream_url = API_URL.rstrip("/")
-    if stream_url.endswith("/api/chat"):
-        stream_url += "/stream"
-    elif not stream_url.endswith("/api/chat/stream"):
-        stream_url = stream_url.rstrip("/") + "/api/chat/stream"
-
-    chunks: list[str] = []
+    history = chat_state["messages"][:-1][-MAX_FRONTEND_HISTORY_MESSAGES:]
     try:
-        headers = {
-            "X-Request-ID": request_id,
-            "Accept": "text/event-stream",
-        }
-        if API_ACCESS_TOKEN:
-            headers["Authorization"] = f"Bearer {API_ACCESS_TOKEN}"
-
-        with requests.post(
-            stream_url,
-            json={"message": prompt, "history": history, "request_id": request_id},
-            headers=headers,
-            timeout=(10, API_TIMEOUT_SECONDS),
-            stream=True,
-        ) as response:
-            response.raise_for_status()
-            # Decode each SSE line explicitly as UTF-8 to preserve emoji and
-            # non-ASCII punctuation regardless of the Windows console locale.
-            for raw_line in response.iter_lines(decode_unicode=False):
-                if not raw_line:
-                    continue
-                try:
-                    line = raw_line.decode("utf-8")
-                except UnicodeDecodeError as exc:
-                    raise RuntimeError("Respons backend bukan UTF-8 yang valid.") from exc
-                if not line.startswith("data:"):
-                    continue
-                try:
-                    event = json.loads(line[5:].strip())
-                except json.JSONDecodeError:
-                    continue
-                if event.get("error"):
-                    raise RuntimeError(event["error"])
-                token = event.get("token")
-                if isinstance(token, str) and token:
-                    chunks.append(token)
-                    if on_token:
-                        on_token("".join(chunks))
-                if event.get("done"):
-                    break
-
-        reply = "".join(chunks).strip() or "Lumi tidak memberikan jawaban."
-        chat["messages"].append({"role": "assistant", "content": reply})
-
-    except requests.exceptions.ConnectionError:
-        chat["messages"].append({"role": "assistant", "content": "**Backend Lumi belum terhubung.**\n\nPastikan FastAPI dan FreeLLMAPI aktif."})
-    except requests.exceptions.Timeout:
-        chat["messages"].append({"role": "assistant", "content": "**Permintaan Lumi melewati batas waktu.**\n\nCoba lagi sebentar."})
-    except requests.exceptions.HTTPError as exc:
-        status = exc.response.status_code if exc.response is not None else "?"
-        chat["messages"].append({"role": "assistant", "content": f"**Lumi mengalami kendala (HTTP {status}).**\n\nPeriksa antrean dan log backend."})
-    except RuntimeError as exc:
-        chat["messages"].append({"role": "assistant", "content": f"**Lumi belum dapat menjawab.**\n\n{exc}"})
-    except requests.exceptions.RequestException as exc:
-        chat["messages"].append({"role": "assistant", "content": f"Terjadi kesalahan koneksi: `{str(exc)[:300]}`"})
+        result = direct_chat(prompt, history)
+        reply = str(result.get("reply") or "Lumi tidak memberikan jawaban.")
+        # The model response is complete before display. Reveal in small chunks
+        # to retain the existing progressive visual effect in the chat UI.
+        if on_token:
+            for end in range(48, len(reply) + 48, 48):
+                on_token(reply[:end])
+        chat_state["messages"].append({"role": "assistant", "content": reply})
+        st.session_state["lumi_last_provider"] = result.get("provider", "")
+        st.session_state["lumi_last_model"] = result.get("model", "")
+    except Exception as exc:
+        message = str(exc).strip() or exc.__class__.__name__
+        chat_state["messages"].append({
+            "role": "assistant",
+            "content": f"**Lumi belum dapat menjawab.**\n\n{message[:600]}",
+        })

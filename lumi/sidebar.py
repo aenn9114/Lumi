@@ -72,7 +72,7 @@ def render_sidebar() -> None:
 
         st.markdown('<div class="section-label">Workspace settings</div>', unsafe_allow_html=True)
         with st.expander("⚙  Workspace settings", expanded=False):
-            st.caption("Engine · FreeLLMAPI / Auto Router")
+            st.caption("Engine · Gemini / Groq / OpenRouter")
             if st.button("Clear current conversation", use_container_width=True):
                 clear_active_chat()
                 st.rerun()

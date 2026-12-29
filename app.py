@@ -10,7 +10,7 @@ from lumi.theme import build_stylesheet
 
 # ------------------------------------------------------------
 # LUMI — THE QUIET ORBIT
-# Modular Streamlit frontend + existing FastAPI / FreeLLMAPI backend
+# Single-app Streamlit deployment with direct multi-provider router
 # ------------------------------------------------------------
 
 st.set_page_config(
