@@ -1,0 +1,316 @@
+/* ============================================================
+   MAIN HEADER THEME CONTROL + SIDEBAR-AWARE CHAT DOCK
+   Scoped to the header radio and Streamlit bottom input only.
+   ============================================================ */
+[data-testid="stHorizontalBlock"]:has(.topbar) {
+  align-items: center !important;
+  gap: 14px !important;
+  margin-bottom: 16px !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) .topbar {
+  min-height: 48px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] > div {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: auto !important;
+  margin-left: auto !important;
+  padding: 4px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 6px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: var(--muted) !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] label:has(input:checked) {
+  color: var(--text) !important;
+  background: var(--accent-bg) !important;
+  border-color: var(--line) !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] label > div:first-child {
+  display: none !important;
+}
+[data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] label p {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+/* Base state: the dock is centered in the full viewport when the sidebar is closed. */
+[data-testid="stBottom"],
+.stBottom,
+.stChatFloatingInputContainer {
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+[data-testid="stBottomBlockContainer"],
+[data-testid="stChatInputContainer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* When the sidebar is expanded, offset the fixed dock by the actual sidebar width.
+   This makes the input center follow the main content instead of the browser window. */
+.stApp:has([data-testid="stSidebar"][aria-expanded="true"]) [data-testid="stBottom"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="true"]) .stBottom,
+.stApp:has([data-testid="stSidebar"][aria-expanded="true"]) .stChatFloatingInputContainer,
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) [data-testid="stBottom"],
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .stBottom,
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .stChatFloatingInputContainer {
+  left: 285px !important;
+  right: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+}
+.stApp:has([data-testid="stSidebar"][aria-expanded="true"]) [data-testid="stBottomBlockContainer"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="true"]) [data-testid="stChatInputContainer"],
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) [data-testid="stBottomBlockContainer"],
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) [data-testid="stChatInputContainer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+@media (max-width: 760px) {
+  .stApp:has([data-testid="stSidebar"][aria-expanded="true"]) [data-testid="stBottom"],
+  .stApp:has([data-testid="stSidebar"][aria-expanded="true"]) .stBottom,
+  .stApp:has([data-testid="stSidebar"][aria-expanded="true"]) .stChatFloatingInputContainer,
+  .stApp:has([data-testid="stSidebar"][data-collapsed="false"]) [data-testid="stBottom"],
+  .stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .stBottom,
+  .stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .stChatFloatingInputContainer {
+    left: 265px !important;
+  }
+  [data-testid="stHorizontalBlock"]:has(.topbar) {
+    gap: 8px !important;
+  }
+  [data-testid="stHorizontalBlock"]:has(.topbar) [data-testid="stRadio"] label {
+    padding: 6px 9px !important;
+    font-size: 11px !important;
+  }
+}
+
+
+
+
+
+/* ============================================================
+   LUMI THEME SWITCH — SINGLE NATIVE BUTTON, ICON-ONLY PILL
+   The entire capsule is one genuine Streamlit click target.
+   ============================================================ */
+.st-key-lumi_theme_switch {
+  position: fixed !important;
+  top: 14px !important;
+  right: 116px !important;
+  z-index: 2147483647 !important;
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  isolation: isolate !important;
+  touch-action: manipulation !important;
+}
+.st-key-lumi_theme_switch,
+.st-key-lumi_theme_switch [data-testid="stButton"],
+.st-key-lumi_theme_switch button,
+.st-key-lumi_theme_switch button * {
+  pointer-events: auto !important;
+}
+.st-key-lumi_theme_switch [data-testid="stButton"] {
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+}
+.st-key-lumi_theme_switch button {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 3px 0 3px 3px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(220, 207, 255, .76) !important;
+  border-radius: 999px !important;
+  color: #745AB9 !important;
+  background: rgba(38, 29, 65, .90) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+  transition: background .20s ease, border-color .20s ease, box-shadow .20s ease !important;
+}
+.st-key-lumi_theme_switch button::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #F7F2FF !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.88) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  transition: left .22s ease, right .22s ease, background .20s ease !important;
+}
+.st-key-lumi_theme_switch button > div {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+.st-key-lumi_theme_switch button p,
+.st-key-lumi_theme_switch button span {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+.st-key-lumi_theme_switch button:hover {
+  border-color: rgba(220, 207, 255, .95) !important;
+  background: rgba(48, 37, 79, .96) !important;
+  color: #745AB9 !important;
+}
+.st-key-lumi_theme_switch button:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* Sunny state: keep the same capsule, move the sun knob to the right. */
+.stApp:has(.lumi-theme-light) .st-key-lumi_theme_switch button {
+  justify-content: flex-end !important;
+  padding: 3px 3px 3px 0 !important;
+  border-color: rgba(190, 139, 75, .82) !important;
+  color: #B66F2D !important;
+  background: rgba(255, 241, 216, .96) !important;
+  box-shadow: 0 5px 18px rgba(119,79,35,.12), inset 0 1px 0 rgba(255,255,255,.78) !important;
+}
+.stApp:has(.lumi-theme-light) .st-key-lumi_theme_switch button::before {
+  left: auto !important;
+  right: 3px !important;
+  background: #FFF9EA !important;
+  box-shadow: 0 1px 6px rgba(112,76,40,.16), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.stApp:has(.lumi-theme-light) .st-key-lumi_theme_switch button:hover {
+  border-color: rgba(190, 139, 75, .98) !important;
+  background: rgba(255, 247, 231, .99) !important;
+  color: #B66F2D !important;
+}
+@media (max-width: 760px) {
+  .st-key-lumi_theme_switch {
+    top: 10px !important;
+    right: 76px !important;
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+  .st-key-lumi_theme_switch [data-testid="stButton"],
+  .st-key-lumi_theme_switch button {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+  .st-key-lumi_theme_switch button::before {
+    top: 2px !important;
+    left: 2px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .stApp:has(.lumi-theme-light) .st-key-lumi_theme_switch button::before {
+    left: auto !important;
+    right: 2px !important;
+  }
+  .st-key-lumi_theme_switch button > div {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+/* Restore the original welcome-screen spacing without prompt cards. */
+.stApp:has(.welcome) .block-container {
+  padding-top: 12px !important;
+  padding-bottom: 5.2rem !important;
+}
+.stApp:has(.welcome) .welcome {
+  margin: clamp(24px, 4.2vh, 38px) auto 18px !important;
+  padding-inline: 16px !important;
+}
+.stApp:has(.welcome) .welcome-orbit {
+  width: 72px !important;
+}
+@media (max-width: 760px) {
+  .stApp:has(.welcome) .welcome { margin: 22px auto 12px !important; }
+  .stApp:has(.welcome) .welcome h1 { font-size: clamp(34px, 8vw, 44px) !important; }
+  .stApp:has(.welcome) .welcome-subtitle { font-size: 14px !important; }
+}
+
+

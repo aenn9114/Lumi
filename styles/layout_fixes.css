@@ -1,0 +1,462 @@
+/* -------------------- COLLAPSED SIDEBAR GAP FIX --------------------
+   Newer Streamlit releases use data-collapsed="true" on the sidebar
+   element. Older releases may expose aria-expanded on the sidebar itself.
+   The base sidebar has a fixed min-width, so that width must be reset when
+   Streamlit collapses it. */
+[data-testid="stSidebar"][data-collapsed="true"],
+section[data-testid="stSidebar"][data-collapsed="true"],
+[data-testid="stSidebar"][aria-expanded="false"],
+section[data-testid="stSidebar"][aria-expanded="false"] {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  flex: 0 0 0px !important;
+  flex-basis: 0px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+[data-testid="stSidebar"][data-collapsed="true"] > *,
+section[data-testid="stSidebar"][data-collapsed="true"] > *,
+[data-testid="stSidebar"][aria-expanded="false"] > *,
+section[data-testid="stSidebar"][aria-expanded="false"] > * {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* When collapsed, make the Streamlit app row consume the full viewport.
+   The collapsed-control button remains managed by Streamlit separately. */
+.stApp:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stAppViewContainer"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stAppViewContainer"] {
+  display: flex !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.stApp:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stMain"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stMain"],
+.stApp:has([data-testid="stSidebar"][data-collapsed="true"]) .main,
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) .main {
+  flex: 1 1 0% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-inline-start: 0 !important;
+  left: 0 !important;
+}
+
+/* Keep the main content wrapper from retaining a sidebar-sized inset. */
+.stApp:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stMainBlockContainer"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stMainBlockContainer"] {
+  width: 100% !important;
+  max-width: 1160px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ============================================================
+   READABILITY + TRANSPARENT CHAT DOCK
+   Final overrides: larger type, clearer hierarchy, no opaque
+   Streamlit bottom panel. The theme selector stays Dark / Light.
+   ============================================================ */
+html, body, [class*="css"], button, input, textarea {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Larger, calmer text throughout the workspace. */
+.topbar-title { font-size: 14px !important; }
+.topbar-meta { font-size: 11.5px !important; }
+.section-label { font-size: 11px !important; }
+[data-testid="stSidebar"] .stButton > button {
+  font-size: 13px !important;
+  min-height: 2.55rem !important;
+}
+[data-testid="stSidebar"] .stTextInput input { font-size: 13px !important; }
+[data-testid="stRadio"] label { font-size: 13px !important; }
+[data-testid="stExpander"] summary { font-size: 13px !important; }
+
+.welcome {
+  width: min(100%, 900px) !important;
+  max-width: 900px !important;
+  margin: clamp(42px, 7vh, 78px) auto 42px !important;
+  padding-inline: 22px !important;
+}
+.welcome h1 {
+  font-size: clamp(42px, 5.1vw, 64px) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.052em !important;
+  margin-bottom: 20px !important;
+}
+.welcome-kicker { font-size: 11px !important; letter-spacing: .16em !important; margin-bottom: 18px !important; }
+.welcome-subtitle {
+  max-width: 650px !important;
+  width: min(100%, 650px) !important;
+  font-size: 16.5px !important;
+  line-height: 1.8 !important;
+}
+.welcome-note { font-size: 12px !important; margin-top: 22px !important; }
+
+.prompt-section { max-width: 900px !important; }
+.prompt-section-heading { font-size: 12px !important; margin-bottom: 15px !important; }
+.prompt-section-heading span:last-child { font-size: 11px !important; }
+.prompt-card { min-height: 158px !important; padding: 21px 22px 18px !important; }
+.prompt-icon { width: 36px !important; height: 36px !important; font-size: 17px !important; margin-bottom: 14px !important; }
+.prompt-title { font-size: 16px !important; margin-bottom: 7px !important; }
+.prompt-desc { max-width: 340px !important; font-size: 13px !important; line-height: 1.65 !important; }
+.prompt-arrow { font-size: 16px !important; }
+.prompt-action .stButton > button { font-size: 12.5px !important; min-height: 2.45rem !important; }
+.stButton > button { font-size: 13px !important; }
+
+.chat-heading { max-width: 900px !important; }
+.chat-heading-kicker { font-size: 11px !important; }
+.chat-heading-title { font-size: 23px !important; }
+.chat-wrap { max-width: 900px !important; }
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] li {
+  font-size: 15.5px !important;
+  line-height: 1.85 !important;
+}
+[data-testid="stChatInput"] textarea {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+[data-testid="stChatInput"] textarea::placeholder { font-size: 14px !important; }
+.lumi-disclaimer { font-size: 11px !important; }
+
+/* Streamlit's fixed chat dock was painting an opaque black rectangle.
+   Let the scenic background show through and give the dock only a subtle
+   theme-aware glass fade. */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"],
+[data-testid="stBottom"] [data-testid="stBottomBlockContainer"],
+[data-testid="stChatInputContainer"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+[data-testid="stBottom"] {
+  z-index: 12 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-testid="stBottomBlockContainer"] {
+  max-width: 100% !important;
+  padding: 12px 24px 18px !important;
+  background: linear-gradient(180deg, rgba(16,15,24,0) 0%, rgba(16,15,24,.10) 100%) !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stBottomBlockContainer"] {
+  background: linear-gradient(180deg, rgba(255,248,236,0) 0%, rgba(255,248,236,.20) 100%) !important;
+}
+[data-testid="stChatInput"] {
+  margin-bottom: 3px !important;
+  background: var(--input) !important;
+  border: 1px solid var(--line) !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stChatInput"] {
+  background: rgba(255,250,238,.76) !important;
+}
+.stApp:has(.lumi-theme-dark) [data-testid="stChatInput"] {
+  background: rgba(24,21,37,.72) !important;
+}
+
+@media (max-width: 900px) {
+  .welcome { margin-top: 5vh !important; }
+  .welcome h1 { font-size: clamp(38px, 6vw, 52px) !important; }
+  .welcome-subtitle { font-size: 15px !important; }
+}
+@media (max-width: 650px) {
+  .welcome { margin: 4vh auto 30px !important; padding-inline: 8px !important; }
+  .welcome h1 { font-size: clamp(34px, 9vw, 43px) !important; }
+  .welcome-subtitle { font-size: 14.5px !important; }
+  .prompt-card { min-height: 145px !important; padding: 17px !important; }
+  .prompt-title { font-size: 15px !important; }
+  .prompt-desc { font-size: 12.5px !important; }
+  [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+  [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p { font-size: 14.5px !important; }
+  [data-testid="stBottomBlockContainer"] { padding: 9px 12px 14px !important; }
+}
+
+
+/* ============================================================
+   FINAL POLISH — TRANSPARENT CHAT DOCK, SIDEBAR CONTROL,
+   AND READABLE DISCLAIMER
+   ============================================================ */
+
+/* Put the scenery on the app root so it also remains visible
+   behind Streamlit's fixed chat dock (which may sit outside the
+   normal main-content stacking layer in some Streamlit builds). */
+.stApp {
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+}
+.stApp::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(12, 10, 24, .54) 0%,
+      rgba(17, 14, 31, .38) 42%,
+      rgba(10, 12, 23, .70) 100%),
+    url("data:image/svg+xml;base64,__LUMI_SCENE_B64__") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  animation: ambientDrift 28s ease-in-out infinite alternate !important;
+}
+.stApp:has(.lumi-theme-light)::before {
+  background-image:
+    linear-gradient(180deg,
+      rgba(255, 247, 231, .24) 0%,
+      rgba(255, 236, 214, .16) 42%,
+      rgba(225, 242, 232, .28) 100%),
+    url("data:image/svg+xml;base64,__LUMI_SCENE_B64__") !important;
+}
+
+/* Disable the older scenery pseudo-layers to avoid double tinting. */
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after {
+  display: none !important;
+  content: none !important;
+}
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+[data-testid="stSidebar"] {
+  background-color: transparent !important;
+}
+[data-testid="stAppViewContainer"] {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Streamlit renders the fixed chat bar using several different
+   wrappers depending on version. Keep every wrapper transparent;
+   the actual textarea stays styled as a glass input below. */
+.stBottom,
+.stChatFloatingInputContainer,
+.stChatInputContainer,
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottom"] > div > div,
+[data-testid="stBottomBlockContainer"],
+[data-testid="stChatInputContainer"],
+[data-testid="stChatInputContainer"] > div,
+[data-testid="stChatInputContainer"] > div > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.stBottom::before,
+.stBottom::after,
+.stChatFloatingInputContainer::before,
+.stChatFloatingInputContainer::after,
+[data-testid="stBottom"]::before,
+[data-testid="stBottom"]::after,
+[data-testid="stBottomBlockContainer"]::before,
+[data-testid="stBottomBlockContainer"]::after {
+  content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-testid="stBottom"],
+.stBottom {
+  position: fixed !important;
+  z-index: 30 !important;
+}
+[data-testid="stBottomBlockContainer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 12px 24px 18px !important;
+  margin: 0 !important;
+}
+[data-testid="stChatInput"] {
+  background: var(--input) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 16px 44px rgba(0,0,0,.17),
+              0 0 0 5px var(--accent-bg),
+              inset 0 1px 0 rgba(255,255,255,.13) !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stChatInput"] {
+  background: rgba(255,250,238,.84) !important;
+  box-shadow: 0 16px 44px rgba(112,76,40,.12),
+              0 0 0 5px rgba(205,139,78,.10),
+              inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+.stApp:has(.lumi-theme-dark) [data-testid="stChatInput"] {
+  background: rgba(24,21,37,.82) !important;
+}
+
+/* Strong, easy-to-find collapsed-sidebar control. The selectors
+   cover both button-level and wrapper-level test IDs used by Streamlit. */
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"] {
+  position: fixed !important;
+  top: 14px !important;
+  left: 14px !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.48) !important;
+  border-radius: 15px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, #A88BEA, #7055B8) !important;
+  box-shadow: 0 8px 26px rgba(32,19,68,.38),
+              inset 0 1px 0 rgba(255,255,255,.34) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+}
+[data-testid="collapsedControl"] button,
+[data-testid="stSidebarCollapsedControl"] button,
+button[data-testid="collapsedControl"],
+button[data-testid="stSidebarCollapsedControl"],
+button[aria-label="Open sidebar"],
+button[title="Open sidebar"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.48) !important;
+  border-radius: 15px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, #A88BEA, #7055B8) !important;
+  box-shadow: 0 8px 26px rgba(32,19,68,.38),
+              inset 0 1px 0 rgba(255,255,255,.34) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+[data-testid="collapsedControl"]:hover,
+[data-testid="stSidebarCollapsedControl"]:hover,
+[data-testid="collapsedControl"] button:hover,
+[data-testid="stSidebarCollapsedControl"] button:hover,
+button[aria-label="Open sidebar"]:hover,
+button[title="Open sidebar"]:hover {
+  transform: translateY(-1px) scale(1.04) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 11px 30px rgba(32,19,68,.44),
+              inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+button[aria-label="Open sidebar"] svg,
+button[title="Open sidebar"] svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #fff !important;
+  stroke: #fff !important;
+  opacity: 1 !important;
+}
+[data-testid="collapsedControl"] svg path,
+[data-testid="stSidebarCollapsedControl"] svg path,
+button[aria-label="Open sidebar"] svg path,
+button[title="Open sidebar"] svg path {
+  stroke: #fff !important;
+  stroke-width: 2.7px !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="collapsedControl"],
+.stApp:has(.lumi-theme-light) [data-testid="stSidebarCollapsedControl"],
+.stApp:has(.lumi-theme-light) [data-testid="collapsedControl"] button,
+.stApp:has(.lumi-theme-light) [data-testid="stSidebarCollapsedControl"] button,
+.stApp:has(.lumi-theme-light) button[aria-label="Open sidebar"],
+.stApp:has(.lumi-theme-light) button[title="Open sidebar"] {
+  color: #fff !important;
+  background: linear-gradient(145deg, #C98B56, #8B7058) !important;
+  border-color: rgba(255,255,255,.78) !important;
+  box-shadow: 0 8px 26px rgba(105,69,34,.26),
+              inset 0 1px 0 rgba(255,255,255,.56) !important;
+}
+
+/* The small line below the glass prompt cards is a real footer note.
+   Give it enough size, contrast and a subtle glass backing to read. */
+.lumi-disclaimer {
+  display: table !important;
+  max-width: min(92%, 780px) !important;
+  margin: 30px auto 118px !important;
+  padding: 12px 20px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.09),
+              inset 0 1px 0 rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+  letter-spacing: .005em !important;
+  text-align: center !important;
+  text-shadow: none !important;
+}
+.stApp:has(.lumi-theme-light) .lumi-disclaimer {
+  color: #554638 !important;
+  background: rgba(255,250,238,.68) !important;
+  box-shadow: 0 10px 28px rgba(112,76,40,.09),
+              inset 0 1px 0 rgba(255,255,255,.68) !important;
+}
+
+/* Leave enough room for the fixed input dock without masking the footer. */
+.block-container {
+  padding-bottom: 8rem !important;
+}
+
+@media (max-width: 650px) {
+  [data-testid="collapsedControl"],
+  [data-testid="stSidebarCollapsedControl"],
+  [data-testid="collapsedControl"] button,
+  [data-testid="stSidebarCollapsedControl"] button,
+  button[aria-label="Open sidebar"],
+  button[title="Open sidebar"] {
+    top: 10px !important;
+    left: 10px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+  }
+  .lumi-disclaimer {
+    max-width: 94% !important;
+    margin: 24px auto 110px !important;
+    padding: 10px 14px !important;
+    border-radius: 16px !important;
+    font-size: 12.5px !important;
+  }
+  [data-testid="stBottomBlockContainer"] {
+    padding: 8px 12px 14px !important;
+  }
+}
+
+
+

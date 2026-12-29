@@ -1,0 +1,246 @@
+/* ============================================================
+   LAST-MILE FIX — THEME-AWARE CHAT INPUT + SIDEBAR READABILITY
+   ============================================================ */
+
+/* The dark rectangle was the nested BaseWeb textarea surface,
+   not the outer glass frame. Make every inner layer transparent
+   and let the theme token provide the visible glass colour. */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] > div > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="textarea"] > div,
+[data-testid="stChatInput"] [data-testid="stChatInputTextArea"],
+[data-testid="stChatInput"] textarea {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+[data-testid="stChatInput"] {
+  background: var(--input) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 19px !important;
+  overflow: hidden !important;
+}
+[data-testid="stChatInput"] textarea {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--accent) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--muted) !important;
+  -webkit-text-fill-color: var(--muted) !important;
+  opacity: 1 !important;
+}
+[data-testid="stChatInput"] button {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+  border: 1px solid var(--line) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 13px var(--glow1) !important;
+}
+
+/* Light input: warm translucent ivory, never a black BaseWeb field. */
+.stApp:has(.lumi-theme-light) [data-testid="stChatInput"] {
+  background: rgba(255, 250, 238, .88) !important;
+  border-color: rgba(182, 111, 63, .28) !important;
+  box-shadow: 0 14px 38px rgba(112, 76, 40, .13),
+              0 0 0 5px rgba(205, 139, 78, .09),
+              inset 0 1px 0 rgba(255,255,255,.78) !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stChatInput"] textarea {
+  color: #49382B !important;
+  -webkit-text-fill-color: #49382B !important;
+  caret-color: #B66F3F !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stChatInput"] textarea::placeholder {
+  color: #8B7865 !important;
+  -webkit-text-fill-color: #8B7865 !important;
+}
+
+/* Dark input: midnight glass with readable lavender-white text. */
+.stApp:has(.lumi-theme-dark) [data-testid="stChatInput"] {
+  background: rgba(25, 21, 39, .88) !important;
+  border-color: rgba(182, 155, 255, .30) !important;
+}
+.stApp:has(.lumi-theme-dark) [data-testid="stChatInput"] textarea {
+  color: #F4F0FC !important;
+  -webkit-text-fill-color: #F4F0FC !important;
+}
+
+/* Make the fixed dock itself invisible so the actual landscape remains
+   visible around the glass input, including on different Streamlit builds. */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottom"] > div > div,
+[data-testid="stBottomBlockContainer"],
+[data-testid="stBottomBlockContainer"] > div,
+[data-testid="stChatInputContainer"],
+[data-testid="stChatInputContainer"] > div,
+.stChatFloatingInputContainer,
+.stChatInputContainer {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-testid="stBottom"] {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  z-index: 100 !important;
+}
+[data-testid="stBottomBlockContainer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 10px 24px 17px !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stBottomBlockContainer"] {
+  background: linear-gradient(180deg, rgba(255,248,236,0), rgba(255,248,236,.10)) !important;
+}
+.stApp:has(.lumi-theme-dark) [data-testid="stBottomBlockContainer"] {
+  background: linear-gradient(180deg, rgba(16,15,24,0), rgba(16,15,24,.10)) !important;
+}
+
+/* Increase sidebar text hierarchy and prevent low-contrast dark controls
+   when Light mode is active. */
+[data-testid="stSidebar"] {
+  color: var(--text) !important;
+}
+[data-testid="stSidebar"] .lumi-brand-name {
+  font-size: 23px !important;
+}
+[data-testid="stSidebar"] .lumi-brand-caption {
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  letter-spacing: .12em !important;
+}
+[data-testid="stSidebar"] .section-label {
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  letter-spacing: .13em !important;
+  padding-top: 17px !important;
+  padding-bottom: 9px !important;
+}
+[data-testid="stSidebar"] .workspace-link {
+  font-size: 14.5px !important;
+  min-height: 46px !important;
+}
+[data-testid="stSidebar"] .workspace-glyph {
+  width: 27px !important;
+  height: 27px !important;
+  font-size: 15px !important;
+}
+[data-testid="stSidebar"] .soon-link {
+  color: var(--text) !important;
+  font-size: 14px !important;
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+}
+[data-testid="stSidebar"] .soon-pill {
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  letter-spacing: .08em !important;
+}
+[data-testid="stSidebar"] .stButton > button {
+  color: var(--text) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  min-height: 43px !important;
+}
+[data-testid="stSidebar"] .stTextInput input {
+  color: var(--text) !important;
+  font-size: 14px !important;
+  min-height: 44px !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+[data-testid="stSidebar"] .stTextInput input::placeholder {
+  color: var(--muted) !important;
+  opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] .stCaption,
+[data-testid="stSidebar"] .stCaption p {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+[data-testid="stSidebar"] .sidebar-foot-row {
+  color: var(--muted) !important;
+  font-size: 12px !important;
+}
+
+/* Streamlit's expander summary was retaining a dark header background.
+   Explicitly theme the summary, content area and controls. */
+[data-testid="stSidebar"] [data-testid="stExpander"],
+[data-testid="stSidebar"] [data-testid="stExpander"] details,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover,
+[data-testid="stSidebar"] [data-testid="stExpander"] details > div {
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary * {
+  color: var(--text) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stExpander"] label {
+  color: var(--text) !important;
+  font-size: 14px !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+  color: var(--text) !important;
+  font-size: 14px !important;
+}
+
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] .stTextInput input {
+  background: rgba(255, 251, 240, .82) !important;
+  color: #49382B !important;
+  -webkit-text-fill-color: #49382B !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"],
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"] details,
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"] summary,
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"] details > div {
+  background: rgba(255, 250, 238, .76) !important;
+  color: #49382B !important;
+}
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"] summary *,
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stExpander"] label,
+.stApp:has(.lumi-theme-light) [data-testid="stSidebar"] [data-testid="stRadio"] label {
+  color: #49382B !important;
+}
+
+/* Slightly larger helper text and status labels elsewhere as well. */
+.lumi-brand-caption,
+.soon-pill,
+.topbar-meta,
+.chat-heading-kicker,
+.prompt-section-heading span:last-child {
+  font-size: 12px !important;
+}
+.lumi-disclaimer {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+@media (max-width: 650px) {
+  [data-testid="stBottomBlockContainer"] { padding: 8px 12px 13px !important; }
+  [data-testid="stSidebar"] .stButton > button,
+  [data-testid="stSidebar"] .soon-link,
+  [data-testid="stSidebar"] .stTextInput input { font-size: 13.5px !important; }
+}
+
+

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" shape-rendering="geometricPrecision">
+    <ns0:defs>
+      <ns0:linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><ns0:stop stop-color="#FBE5C2" /><ns0:stop offset=".43" stop-color="#F7CFAF" /><ns0:stop offset="1" stop-color="#D9E8DC" /></ns0:linearGradient>
+      <ns0:linearGradient id="far" x1="0" y1="0" x2="1" y2="1"><ns0:stop stop-color="#D99F87" /><ns0:stop offset="1" stop-color="#9A9D91" /></ns0:linearGradient>
+      <ns0:linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><ns0:stop stop-color="#A98477" /><ns0:stop offset="1" stop-color="#647F73" /></ns0:linearGradient>
+      <ns0:linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><ns0:stop stop-color="#A8D4CF" /><ns0:stop offset=".55" stop-color="#6CA9A7" /><ns0:stop offset="1" stop-color="#477F83" /></ns0:linearGradient>
+      <ns0:radialGradient id="sun"><ns0:stop stop-color="#FFF8D9" stop-opacity="1" /><ns0:stop offset=".52" stop-color="#FFE6A9" stop-opacity=".72" /><ns0:stop offset="1" stop-color="#FFD99A" stop-opacity="0" /></ns0:radialGradient>
+      <ns0:filter id="blur"><ns0:feGaussianBlur stdDeviation="30" /></ns0:filter>
+    </ns0:defs>
+    <ns0:rect width="1920" height="1080" fill="url(#sky)" />
+    <ns0:ellipse cx="1450" cy="265" rx="500" ry="300" fill="#F7B98D" opacity=".36" filter="url(#blur)" />
+    <ns0:ellipse cx="380" cy="470" rx="470" ry="250" fill="#B8D9C9" opacity=".34" filter="url(#blur)" />
+    <ns0:circle cx="1450" cy="255" r="210" fill="url(#sun)" />
+    <ns0:circle cx="1450" cy="255" r="66" fill="#FFF2C8" opacity=".96" />
+    <ns0:g fill="#FFF9E9" opacity=".56" stroke-linejoin="round" stroke-linecap="round"><ns0:circle cx="310" cy="205" r="3" /><ns0:circle cx="520" cy="270" r="2" /><ns0:circle cx="910" cy="155" r="2.5" /><ns0:circle cx="1230" cy="330" r="2" /><ns0:circle cx="1700" cy="390" r="2.5" /></ns0:g>
+    <ns0:path d="M0 640 L170 500 290 575 470 390 635 560 820 430 1000 590 1180 420 1360 570 1540 390 1710 535 1850 455 1920 500 1920 790 0 790Z" fill="url(#far)" opacity=".83" />
+    <ns0:path d="M0 700 L185 590 360 665 560 500 750 680 930 535 1110 680 1310 500 1485 660 1670 515 1840 650 1920 600 1920 835 0 835Z" fill="url(#mid)" />
+    <ns0:path d="M0 760 Q190 680 365 740 T740 730 T1120 730 T1500 720 T1920 740 L1920 1080 0 1080Z" fill="url(#lake)" />
+    <ns0:path d="M0 775 Q240 740 470 780 T940 778 T1410 775 T1920 780" fill="none" stroke="#FFF5DF" stroke-opacity=".48" stroke-width="5" />
+    <ns0:g fill="none" stroke-linecap="round" opacity=".42" stroke-linejoin="round"><ns0:path d="M1120 820 Q1420 805 1710 824" stroke="#FFF4DE" stroke-width="4" /><ns0:path d="M1220 858 Q1460 848 1650 864" stroke="#E4F4E7" stroke-width="3" /><ns0:path d="M1320 900 Q1480 892 1600 904" stroke="#FFF4DE" stroke-width="2" /><ns0:path d="M150 855 Q360 840 560 858" stroke="#E7F5E6" stroke-width="2" /></ns0:g>
+    <ns0:path d="M0 720 L85 665 145 720 195 640 250 724 310 675 370 740 0 820Z" fill="#405D58" opacity=".87" />
+    <ns0:path d="M1920 690 L1840 630 1785 700 1715 610 1660 705 1600 665 1535 735 1920 825Z" fill="#405D58" opacity=".89" />
+    <ns0:g opacity=".75" fill="#304D49" stroke-linejoin="round" stroke-linecap="round"><ns0:path d="M70 760 l42 -120 42 120h-25l40 75H55l40-75z" /><ns0:path d="M160 770 l35 -100 35 100h-22l33 62h-93l33-62z" /><ns0:path d="M1790 760 l48 -138 48 138h-28l43 80h-126l43-80z" /><ns0:path d="M1690 770 l35 -105 35 105h-21l32 62h-92l32-62z" /></ns0:g>
+    </ns0:svg>
